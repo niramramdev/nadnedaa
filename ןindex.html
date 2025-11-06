@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>כיסא נדנדה לתינוק</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Heebo', sans-serif;
+      background: linear-gradient(to bottom right, #1e1e1e, #2c2c2c);
+      color: #ffffff;
+      direction: rtl;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: #3a3a3a;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      color: #ffcc00;
+    }
+
+    .gallery {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .gallery img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      border: 3px solid #fff;
+    }
+
+    .price-box {
+      background-color: #222;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      font-size: 1.2em;
+      color: #00e676;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: right;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    .buy-button {
+      background-color: #ffcc00;
+      color: #000;
+      padding: 12px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .buy-button:hover {
+      background-color: #ffdb4d;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      color: #ccc;
+      font-size: 0.9em;
+    }
+
+    footer a {
+      color: #00e676;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>כיסא נדנדה איכותי לתינוקות</h1>
+    <p>נוחות מקסימלית, צעצועים לפיתוח חושי, ועיצוב מרהיב. עכשיו במחיר השקה מיוחד!</p>
+
+    <div class="gallery">
+      <button onclick="changeSlide(-1)">⯘</button>
+      <img id="galleryImage" src="./nadana.png" alt="כיסא נדנדה לתינוק">
+      <button onclick="changeSlide(1)">⯙</button>
+    </div>
+
+    <div class="price-box">
+      <p><strong>299 ש"ח בלבד כולל משלוח!</strong></p>
+    </div>
+
+    <form id="orderForm">
+      <label for="color">בחר צבע:</label>
+      <select id="color" name="color" required>
+        <option value="black">שחור</option>
+        <option value="gray">אפור</option>
+        <option value="cream">קרם</option>
+      </select>
+
+      <label for="name">שם מלא:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">אימייל:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="phone">טלפון:</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="address">כתובת מלאה:</label>
+      <input type="text" id="address" name="address" required>
+
+      <label for="payment">בחר אמצעי תשלום:</label>
+      <select id="payment" name="payment" required>
+        <option value="credit">אשראי</option>
+        <option value="bit">ביט</option>
+        <option value="paybox">פייבוקס</option>
+      </select>
+
+      <button type="submit" class="buy-button">בצע הזמנה</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>לפרטים נוספים או הזמנות בוואצאפ: <a href="https://wa.me/972587950339" target="_blank">058-7950339</a></p>
+    <p>משלוחים לכל הארץ</p>
+  </footer>
+
+  <script>
+    const images = [
+      "baby_bouncer.png",
+      "https://m.media-amazon.com/images/I/61zvLDN7q0L._AC_SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/71aK6l4mJNL._AC_SL1500_.jpg"
+    ];
+
+    let currentIndex = 0;
+    const imgElement = document.getElementById("galleryImage");
+
+    function changeSlide(direction) {
+      currentIndex += direction;
+      if (currentIndex >= images.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = images.length - 1;
+      imgElement.src = images[currentIndex];
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("ההזמנה התקבלה! נציג יצור איתך קשר להשלמת התשלום.");
+    });
+  </script>
+</body>
+</html>
